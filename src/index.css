@@ -128,6 +128,19 @@
   opacity: 1;
 }
 
+.swipe-dots {
+  display: none;
+}
+
+@media (hover: none) {
+  .card-tip-search::after {
+    display: none;
+  }
+  .swipe-dots {
+    display: flex;
+  }
+}
+
 .card-tip-red::after {
   background-color: rgba(237, 41, 57, 0.92);
 }

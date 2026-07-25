@@ -26,6 +26,20 @@ const wineSearcherUrl = (name: string) =>
   'https://www.wine-searcher.com/find/' +
   name.replace(/^ch[âa]teau\s+/i, '').replace(/['']/g, ' ').toLowerCase().replace(/\s+/g, '+');
 
+const openWineSearcher = (url: string) => {
+  const isMobile = window.matchMedia('(hover: none)').matches;
+  const win = window.open(url, '_blank', isMobile ? undefined : 'noreferrer');
+  if (!win || !isMobile) return;
+  setTimeout(() => {
+    try {
+      if (win.location.href === 'about:blank') win.close();
+    } catch {
+      // cross-origin: page loaded in browser, leave it open
+    }
+  }, 500);
+};
+
+
 export function WinePage() {
   const navigate = useNavigate();
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -90,7 +104,7 @@ export function WinePage() {
   }));
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" style={{ overflowX: 'clip' }}>
       <WineSubHeader>
         <h2 className="text-lg sm:text-2xl font-semibold">French Wine</h2>
       </WineSubHeader>
@@ -189,21 +203,27 @@ export function WinePage() {
                                 style={lastSwiped.current === ch.name ? { animation: `${lastDir.current === 'left' ? 'slideInFromRight' : 'slideInFromLeft'} 0.25s ease` } : undefined}
                               >{displayName}</span>
                             </div>
+                            {ch.secondWine && (
+                              <div className="swipe-dots gap-1 mt-0.5">
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${!isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                              </div>
+                            )}
                           </div>
                           <button
                             onClick={() => {
                               if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
                               searchTimerRef.current = setTimeout(() => {
                                 searchTimerRef.current = null;
-                                window.open(wineSearcherUrl(displayName), '_blank', 'noreferrer');
+                                openWineSearcher(wineSearcherUrl(displayName));
                               }, 220);
                             }}
                             onDoubleClick={() => {
                               if (searchTimerRef.current) { clearTimeout(searchTimerRef.current); searchTimerRef.current = null; }
-                              window.open(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)), '_blank', 'noreferrer');
+                              openWineSearcher(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)));
                             }}
                             data-tooltip="click: grand cru · dbl-click: second wine"
-                            className="card-tip shrink-0 text-muted-foreground hover:text-foreground transition-colors"
+                            className="card-tip card-tip-search shrink-0 text-muted-foreground hover:text-foreground transition-colors"
                           >
                             <Search size={12} />
                           </button>
@@ -259,7 +279,7 @@ export function WinePage() {
                   className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                 />
                 {searchSE && (
-                  <button onClick={() => setSearchSE('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                  <button onClick={() => setSearchSE('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground border-0 bg-transparent outline-none">
                     <X size={13} />
                   </button>
                 )}
@@ -293,21 +313,27 @@ export function WinePage() {
                                 style={lastSwiped.current === ch.name ? { animation: `${lastDir.current === 'left' ? 'slideInFromRight' : 'slideInFromLeft'} 0.25s ease` } : undefined}
                               >{displayName}</span>
                             </div>
+                            {ch.secondWine && (
+                              <div className="swipe-dots gap-1 mt-0.5">
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${!isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                              </div>
+                            )}
                           </div>
                           <button
                             onClick={() => {
                               if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
                               searchTimerRef.current = setTimeout(() => {
                                 searchTimerRef.current = null;
-                                window.open(wineSearcherUrl(displayName), '_blank', 'noreferrer');
+                                openWineSearcher(wineSearcherUrl(displayName));
                               }, 220);
                             }}
                             onDoubleClick={() => {
                               if (searchTimerRef.current) { clearTimeout(searchTimerRef.current); searchTimerRef.current = null; }
-                              window.open(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)), '_blank', 'noreferrer');
+                              openWineSearcher(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)));
                             }}
                             data-tooltip="click: grand cru · dbl-click: second wine"
-                            className="card-tip shrink-0 text-muted-foreground hover:text-foreground transition-colors"
+                            className="card-tip card-tip-search shrink-0 text-muted-foreground hover:text-foreground transition-colors"
                           >
                             <Search size={12} />
                           </button>
@@ -349,7 +375,7 @@ export function WinePage() {
             </button>
             {banksOpen[bank] && (
               <div className="pl-4 border-l border-border mt-2">
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" style={{ overflowX: 'clip' }}>
                   {entries.map(({ region, i }) => (
                     <div
                       key={region.file}

@@ -151,6 +151,15 @@
   opacity: 1;
 }
 
+@keyframes slideInFromRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes slideInFromLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
 @keyframes rainRing {
   0%   { transform: scale(0.1); opacity: 0.6; }
   100% { transform: scale(1);   opacity: 0; }

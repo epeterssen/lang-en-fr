@@ -203,6 +203,12 @@ export function WinePage() {
                                 style={lastSwiped.current === ch.name ? { animation: `${lastDir.current === 'left' ? 'slideInFromRight' : 'slideInFromLeft'} 0.25s ease` } : undefined}
                               >{displayName}</span>
                             </div>
+                            {ch.secondWine && (
+                              <div className="swipe-dots gap-1 mt-0.5">
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${!isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                              </div>
+                            )}
                           </div>
                           <button
                             onClick={() => {
@@ -307,6 +313,12 @@ export function WinePage() {
                                 style={lastSwiped.current === ch.name ? { animation: `${lastDir.current === 'left' ? 'slideInFromRight' : 'slideInFromLeft'} 0.25s ease` } : undefined}
                               >{displayName}</span>
                             </div>
+                            {ch.secondWine && (
+                              <div className="swipe-dots gap-1 mt-0.5">
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${!isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                                <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isFlipped ? 'bg-foreground/70' : 'bg-muted-foreground/30'}`} />
+                              </div>
+                            )}
                           </div>
                           <button
                             onClick={() => {

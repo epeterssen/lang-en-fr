@@ -128,9 +128,16 @@
   opacity: 1;
 }
 
+.swipe-dots {
+  display: none;
+}
+
 @media (hover: none) {
   .card-tip-search::after {
     display: none;
+  }
+  .swipe-dots {
+    display: flex;
   }
 }
 

@@ -26,6 +26,19 @@ const wineSearcherUrl = (name: string) =>
   'https://www.wine-searcher.com/find/' +
   name.replace(/^ch[âa]teau\s+/i, '').replace(/['']/g, ' ').toLowerCase().replace(/\s+/g, '+');
 
+const openWineSearcher = (url: string) => {
+  const isMobile = window.matchMedia('(hover: none)').matches;
+  const win = window.open(url, '_blank', isMobile ? undefined : 'noreferrer');
+  if (!win || !isMobile) return;
+  setTimeout(() => {
+    try {
+      if (win.location.href === 'about:blank') win.close();
+    } catch {
+      // cross-origin: page loaded in browser, leave it open
+    }
+  }, 500);
+};
+
 
 export function WinePage() {
   const navigate = useNavigate();
@@ -196,12 +209,12 @@ export function WinePage() {
                               if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
                               searchTimerRef.current = setTimeout(() => {
                                 searchTimerRef.current = null;
-                                window.open(wineSearcherUrl(displayName), '_blank', 'noreferrer');
+                                openWineSearcher(wineSearcherUrl(displayName));
                               }, 220);
                             }}
                             onDoubleClick={() => {
                               if (searchTimerRef.current) { clearTimeout(searchTimerRef.current); searchTimerRef.current = null; }
-                              window.open(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)), '_blank', 'noreferrer');
+                              openWineSearcher(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)));
                             }}
                             data-tooltip="click: grand cru · dbl-click: second wine"
                             className="card-tip card-tip-search shrink-0 text-muted-foreground hover:text-foreground transition-colors"
@@ -300,12 +313,12 @@ export function WinePage() {
                               if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
                               searchTimerRef.current = setTimeout(() => {
                                 searchTimerRef.current = null;
-                                window.open(wineSearcherUrl(displayName), '_blank', 'noreferrer');
+                                openWineSearcher(wineSearcherUrl(displayName));
                               }, 220);
                             }}
                             onDoubleClick={() => {
                               if (searchTimerRef.current) { clearTimeout(searchTimerRef.current); searchTimerRef.current = null; }
-                              window.open(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)), '_blank', 'noreferrer');
+                              openWineSearcher(wineSearcherUrl(isFlipped ? ch.name : (ch.secondWine ?? ch.name)));
                             }}
                             data-tooltip="click: grand cru · dbl-click: second wine"
                             className="card-tip card-tip-search shrink-0 text-muted-foreground hover:text-foreground transition-colors"

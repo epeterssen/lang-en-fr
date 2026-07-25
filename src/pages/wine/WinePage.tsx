@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronRight, Search } from 'lucide-react';
+import { ChevronRight, Search, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { WineSubHeader } from '@/components/WineSubHeader';
 import { wineRegions, bankOf } from '@/data/wineRegions';
@@ -45,6 +45,12 @@ export function WinePage() {
     }
   };
   const [selectedAppellations, setSelectedAppellations] = useState<Set<string>>(() => new Set(ALL_APPELLATIONS));
+  const [flipped, setFlipped] = useState<Set<string>>(new Set());
+  const swipeStartX = useRef<number>(0);
+  const handleSwipe = (name: string, secondWine: string | undefined) => {
+    if (!secondWine) return;
+    setFlipped(prev => { const next = new Set(prev); next.has(name) ? next.delete(name) : next.add(name); return next; });
+  };
 
   const toggleAppellation = (app: string) =>
     setSelectedAppellations(prev => {
@@ -142,8 +148,13 @@ export function WinePage() {
                   value={search1855}
                   onChange={e => setSearch1855(e.target.value)}
                   placeholder="Search selected (checked) appellations…"
-                  className="w-full rounded-md border border-input bg-background pl-7 pr-3 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                 />
+                {search1855 && (
+                  <button onClick={() => setSearch1855('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground border-0 bg-transparent outline-none">
+                    <X size={13} />
+                  </button>
+                )}
               </div>
               {classificationGroups.map(({ cru, label, color, entries, total }) => (
                 <div key={cru}>
@@ -152,15 +163,24 @@ export function WinePage() {
                     <h3 className="text-sm font-semibold" style={{ color }}>{label}</h3>
                     <span className="text-xs text-muted-foreground">({entries.length}/{total})</span>
                   </div>
-                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                    {entries.map(ch => (
-                      <div key={ch.name} className="flex items-center justify-between rounded-md border px-3 py-1 min-w-0 overflow-hidden" style={{ borderLeftWidth: 3, borderLeftColor: color }}>
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" style={{ overflowX: 'clip' }}>
+                    {entries.map(ch => {
+                      const isFlipped = flipped.has(ch.name) && !!ch.secondWine;
+                      const displayName = isFlipped ? ch.secondWine! : ch.name;
+                      const tooltip = isFlipped ? ch.name : (ch.secondWine ?? 'No second wine');
+                      return (
+                      <div key={ch.name}
+                        className="flex items-center justify-between rounded-md border px-3 py-1 min-w-0 select-none"
+                        style={{ borderLeftWidth: 3, borderLeftColor: color }}
+                        onTouchStart={(e) => { swipeStartX.current = e.touches[0].clientX; }}
+                        onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - swipeStartX.current; if (Math.abs(dx) > 40) handleSwipe(ch.name, ch.secondWine); }}
+                      >
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <div data-tooltip={ch.secondWine ?? 'No second wine'} className="card-tip min-w-0">
+                          <div data-tooltip={tooltip} className="card-tip min-w-0">
                             <span
                               className="text-sm font-medium truncate block cursor-pointer hover:underline"
                               onClick={() => navigate(`/wine/region/${appellationsMapIndex}?lat=${ch.lat}&lng=${ch.lng}&zoom=16`)}
-                            >{ch.name}</span>
+                            >{displayName}</span>
                           </div>
                           <button
                             onClick={() => {
@@ -186,7 +206,8 @@ export function WinePage() {
                           </Badge>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               ))}
@@ -227,8 +248,13 @@ export function WinePage() {
                   value={searchSE}
                   onChange={e => setSearchSE(e.target.value)}
                   placeholder="Search Saint-Émilion châteaux…"
-                  className="w-full rounded-md border border-input bg-background pl-7 pr-3 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                 />
+                {searchSE && (
+                  <button onClick={() => setSearchSE('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                    <X size={13} />
+                  </button>
+                )}
               </div>
               {seGroups.map(({ cru, color, entries, total }) => (
                 <div key={cru}>
@@ -237,15 +263,24 @@ export function WinePage() {
                     <h3 className="text-sm font-semibold" style={{ color }}>{cru}</h3>
                     <span className="text-xs text-muted-foreground">({entries.length}/{total})</span>
                   </div>
-                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                    {entries.map(ch => (
-                      <div key={ch.name} className="flex items-center justify-between rounded-md border px-3 py-1 min-w-0 overflow-hidden" style={{ borderLeftWidth: 3, borderLeftColor: color }}>
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" style={{ overflowX: 'clip' }}>
+                    {entries.map(ch => {
+                      const isFlipped = flipped.has(ch.name) && !!ch.secondWine;
+                      const displayName = isFlipped ? ch.secondWine! : ch.name;
+                      const tooltip = isFlipped ? ch.name : (ch.secondWine ?? 'No second wine');
+                      return (
+                      <div key={ch.name}
+                        className="flex items-center justify-between rounded-md border px-3 py-1 min-w-0 select-none"
+                        style={{ borderLeftWidth: 3, borderLeftColor: color }}
+                        onTouchStart={(e) => { swipeStartX.current = e.touches[0].clientX; }}
+                        onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - swipeStartX.current; if (Math.abs(dx) > 40) handleSwipe(ch.name, ch.secondWine); }}
+                      >
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <div data-tooltip={ch.secondWine ?? 'No second wine'} className="card-tip min-w-0">
+                          <div data-tooltip={tooltip} className="card-tip min-w-0">
                             <span
                               className={`text-sm font-medium truncate block ${ch.lat !== undefined ? 'cursor-pointer hover:underline' : ''}`}
                               onClick={() => { if (ch.lat !== undefined && ch.lng !== undefined) navigate(`/wine/region/${appellationsMapIndex}?lat=${ch.lat}&lng=${ch.lng}&zoom=16`); }}
-                            >{ch.name}</span>
+                            >{displayName}</span>
                           </div>
                           <button
                             onClick={() => {
@@ -277,7 +312,8 @@ export function WinePage() {
                           </div>
                         )}
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               ))}

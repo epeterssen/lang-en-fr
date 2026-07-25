@@ -82,7 +82,7 @@ export function WinePage() {
   return (
     <div className="flex flex-col">
       <WineSubHeader>
-        <h2 className="text-2xl font-semibold">French Wine</h2>
+        <h2 className="text-xl sm:text-2xl font-semibold">French Wine</h2>
       </WineSubHeader>
       <div className="px-4 py-3 border-b border-border">
         <h2 className="text-lg font-semibold">Bordeaux</h2>
@@ -154,7 +154,7 @@ export function WinePage() {
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {entries.map(ch => (
-                      <div key={ch.name} className="flex items-center justify-between rounded-md border px-3 py-1" style={{ borderLeftWidth: 3, borderLeftColor: color }}>
+                      <div key={ch.name} className="flex items-center justify-between rounded-md border px-3 py-1 min-w-0 overflow-hidden" style={{ borderLeftWidth: 3, borderLeftColor: color }}>
                         <div className="flex items-center gap-1.5 min-w-0">
                           <div data-tooltip={ch.secondWine ?? 'No second wine'} className="card-tip min-w-0">
                             <span
@@ -239,7 +239,7 @@ export function WinePage() {
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {entries.map(ch => (
-                      <div key={ch.name} className="flex items-center justify-between rounded-md border px-3 py-1" style={{ borderLeftWidth: 3, borderLeftColor: color }}>
+                      <div key={ch.name} className="flex items-center justify-between rounded-md border px-3 py-1 min-w-0 overflow-hidden" style={{ borderLeftWidth: 3, borderLeftColor: color }}>
                         <div className="flex items-center gap-1.5 min-w-0">
                           <div data-tooltip={ch.secondWine ?? 'No second wine'} className="card-tip min-w-0">
                             <span

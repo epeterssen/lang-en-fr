@@ -161,13 +161,15 @@ export function WinePage() {
             <div className="pl-4 border-l border-border space-y-2 mt-2">
               <div className="relative">
                 <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-                <input
-                  type="text"
-                  value={search1855}
-                  onChange={e => setSearch1855(e.target.value)}
-                  placeholder="Search selected (checked) appellations…"
-                  className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
-                />
+                <div className="search-zoom-wrapper">
+                  <input
+                    type="text"
+                    value={search1855}
+                    onChange={e => setSearch1855(e.target.value)}
+                    placeholder="Search selected (checked) appellations…"
+                    className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                  />
+                </div>
                 {search1855 && (
                   <button onClick={() => setSearch1855('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground border-0 bg-transparent outline-none">
                     <X size={13} />
@@ -271,13 +273,15 @@ export function WinePage() {
             <div className="pl-4 border-l border-border space-y-2 mt-2">
               <div className="relative">
                 <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchSE}
-                  onChange={e => setSearchSE(e.target.value)}
-                  placeholder="Search Saint-Émilion châteaux…"
-                  className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
-                />
+                <div className="search-zoom-wrapper">
+                  <input
+                    type="text"
+                    value={searchSE}
+                    onChange={e => setSearchSE(e.target.value)}
+                    placeholder="Search Saint-Émilion châteaux…"
+                    className="w-full rounded-md border border-input bg-background pl-7 pr-7 py-1 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                  />
+                </div>
                 {searchSE && (
                   <button onClick={() => setSearchSE('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground border-0 bg-transparent outline-none">
                     <X size={13} />

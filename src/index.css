@@ -139,6 +139,14 @@
   .swipe-dots {
     display: flex;
   }
+  .search-zoom-wrapper {
+    width: calc(100% / 0.875);
+    transform: scale(0.875);
+    transform-origin: left center;
+  }
+  .search-zoom-wrapper input[type="text"] {
+    font-size: 16px;
+  }
 }
 
 .card-tip-red::after {
